@@ -1,0 +1,733 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#5E0F21">
+<title>Perde</title>
+<meta name="description" content="Perde: önce sohbet, yüz sonra. Kadın mı erkek mi belli, kim olduğun belli değil. Kademe kademe açılan anonim tanışma.">
+<meta property="og:title" content="Perde">
+<meta property="og:description" content="Önce sohbet, yüz sonra. Kademe kademe açılan anonim tanışma.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=DM+Sans:wght@400;500;700&display=swap">
+<style>
+:root {
+  --bg: #EFEBF3; --surface: #FFFFFF; --fg: #1E1A2B; --muted: #655D75; --line: #D9D2E3; --soft: #E6DFF0;
+  --accent: #B3263E; --accent-fg: #FFFFFF; --chip-a: #5B4B8A; --chip-b: #0F7C86; --ok: #2E7D5B; --warn: #B3263E;
+  --stage-bg: #241A33; --stage-fg: #F3EEFA; --curtain: #A3203A; --curtain-dark: #5E0F21; --trim: #C9A24B;
+  --font-display: 'Bricolage Grotesque', 'Arial Narrow', system-ui, sans-serif;
+  --font-body: 'DM Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #15111E; --surface: #1F1A2C; --fg: #EDE8F5; --muted: #A59DB6; --line: #342D45; --soft: #2A2338;
+    --accent: #E2536B; --accent-fg: #1A0F14; --chip-a: #A898DB; --chip-b: #5CC6CF; --ok: #5CC59A;
+    color-scheme: dark;
+  }
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; background: var(--bg); color: var(--fg); font-family: var(--font-body); font-size: 16px; line-height: 1.6;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-bottom: max(56px, env(safe-area-inset-bottom, 0px));
+}
+.wrap { max-width: 760px; margin: 0 auto; }
+h1, h2, h3 { font-family: var(--font-display); line-height: 1.05; margin: 0; text-wrap: balance; }
+p { margin: 0; }
+a { color: inherit; }
+
+.top-valance { height: 16px; background: repeating-linear-gradient(90deg, var(--curtain-dark) 0, var(--curtain) 10px, var(--curtain-dark) 20px); border-bottom: 3px solid var(--trim); border-radius: 0 0 10px 10px; }
+.bar { display: flex; justify-content: space-between; align-items: center; padding-block: 14px 0; font-size: 0.85rem; color: var(--muted); }
+.bar .logo { font-family: var(--font-display); font-weight: 800; font-size: 1.2rem; color: var(--fg); letter-spacing: -0.02em; }
+.conn::before { content: ""; display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--muted); margin-right: 6px; }
+.conn.on::before { background: var(--ok); }
+
+.hero { padding-block: 40px 28px; display: flex; flex-direction: column; gap: 18px; }
+.hero h1 { font-size: clamp(4rem, 19vw, 7.5rem); font-weight: 800; letter-spacing: -0.04em; }
+.hero .tag { font-family: var(--font-display); font-weight: 700; font-size: clamp(1.4rem, 5vw, 2rem); line-height: 1.15; }
+.hero .lede { color: var(--muted); max-width: 54ch; font-size: 1.05rem; }
+.badge { align-self: flex-start; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.08em; color: var(--accent); border: 1px solid var(--accent); border-radius: 999px; padding: 4px 12px; }
+h2 { font-size: clamp(1.5rem, 5vw, 2rem); font-weight: 800; letter-spacing: -0.02em; }
+.section { padding-block: 36px 4px; display: flex; flex-direction: column; gap: 16px; }
+
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 20px; display: flex; flex-direction: column; gap: 14px; }
+.check { display: flex; gap: 10px; align-items: flex-start; cursor: pointer; }
+.check input { width: 20px; height: 20px; margin-top: 3px; accent-color: var(--accent); flex: none; }
+.note { font-size: 0.88rem; color: var(--muted); }
+.warn { color: var(--warn); font-weight: 700; }
+
+button, .btn { font: inherit; font-weight: 700; cursor: pointer; text-decoration: none; display: inline-block; border-radius: 12px; padding: 12px 20px; border: 1px solid transparent; text-align: center; }
+.primary { background: var(--accent); color: var(--accent-fg); }
+.ghost { background: transparent; color: var(--fg); border-color: var(--line); }
+.ghost[aria-pressed="true"] { background: var(--soft); border-color: var(--accent); }
+button:disabled { opacity: 0.55; cursor: default; }
+button:focus-visible, input:focus-visible, select:focus-visible { outline: 3px solid var(--chip-a); outline-offset: 2px; }
+.row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.row.between { justify-content: space-between; }
+
+.steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px 16px; counter-reset: s; }
+.steps li { counter-increment: s; border-top: 3px solid var(--accent); padding-top: 12px; display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.steps li::before { content: counter(s); font-family: var(--font-display); font-weight: 800; font-size: 1.6rem; color: var(--accent); line-height: 1; }
+.steps b { font-family: var(--font-display); font-size: 1.15rem; }
+.steps span { color: var(--muted); font-size: 0.93rem; }
+.rules > div { padding-block: 14px; border-top: 1px solid var(--line); display: grid; gap: 4px; }
+.rules > div:last-child { border-bottom: 1px solid var(--line); }
+.rules b { font-family: var(--font-display); font-size: 1.1rem; }
+.rules span { color: var(--muted); max-width: 62ch; }
+
+/* sahne */
+.stage { --open: 0; position: relative; height: clamp(230px, 56vw, 340px); overflow: hidden; border-radius: 14px; background: radial-gradient(ellipse at 50% 28%, #5A4378 0%, var(--stage-bg) 62%, #130D1C 100%); isolation: isolate; }
+.floor { position: absolute; left: 0; right: 0; bottom: 0; height: 16%; background: linear-gradient(#3A2A4D, #150E1E); z-index: 0; }
+.big { position: absolute; inset: 44px 12px 14px; z-index: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; text-align: center; opacity: 0; transition: opacity 0.9s ease 1.1s; }
+.stage.split .big { opacity: 1; }
+.big div { display: flex; flex-direction: column; gap: 2px; min-width: 0; max-width: 100%; }
+.big small { font-size: 0.78rem; font-weight: 700; letter-spacing: 0.1em; color: var(--trim); }
+.big strong { font-family: var(--font-display); font-weight: 800; font-size: clamp(1.5rem, 7.4vw, 2.6rem); line-height: 1.05; color: var(--stage-fg); overflow-wrap: anywhere; }
+.panel { position: absolute; top: 0; bottom: 0; width: 50%; z-index: 2; background: linear-gradient(90deg, rgba(0,0,0,0.38), rgba(0,0,0,0) 20%, rgba(0,0,0,0) 80%, rgba(0,0,0,0.38)), repeating-linear-gradient(90deg, var(--curtain-dark) 0, var(--curtain) 9px, var(--curtain-dark) 18px); transition: transform 1.8s cubic-bezier(0.65, 0, 0.3, 1); will-change: transform; }
+.panel.l { left: 0; transform-origin: left center; transform: scaleX(calc(1 - var(--open) * 0.9)); }
+.panel.r { right: 0; transform-origin: right center; transform: scaleX(calc(1 - var(--open) * 0.9)); }
+.stage.split .panel.l { transform: translateX(-102%); }
+.stage.split .panel.r { transform: translateX(102%); }
+.stage.closed .panel.l, .stage.closed .panel.r { transform: scaleX(1); }
+.valance { position: absolute; top: 0; left: 0; right: 0; height: 34px; z-index: 3; background: repeating-linear-gradient(90deg, var(--curtain-dark) 0, var(--curtain) 12px, var(--curtain-dark) 24px); border-bottom: 4px solid var(--trim); border-radius: 0 0 16px 16px; box-shadow: 0 8px 14px rgba(0,0,0,0.45); }
+.plate { position: absolute; left: 50%; top: 50%; z-index: 4; transform: translate(-50%, -50%); background: rgba(20,12,28,0.72); color: var(--stage-fg); border: 1px solid var(--trim); border-radius: 999px; padding: 6px 16px; font-size: 0.82rem; font-weight: 700; letter-spacing: 0.06em; white-space: nowrap; transition: opacity 0.6s ease; }
+.stage.started .plate { opacity: 0; pointer-events: none; }
+.stage.closed .plate { opacity: 1; }
+.stage.searching .panel { animation: sway 3.2s ease-in-out infinite alternate; }
+@keyframes sway { from { transform: scaleX(1); } to { transform: scaleX(0.94); } }
+
+/* oda */
+.people { display: flex; flex-wrap: wrap; gap: 8px 16px; justify-content: space-between; }
+.person { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.avatar { width: 38px; height: 38px; border-radius: 50%; flex: none; display: grid; place-items: center; font-family: var(--font-display); font-weight: 800; color: #fff; }
+.avatar.f { background: var(--chip-a); } .avatar.m { background: var(--chip-b); }
+.person b { display: block; line-height: 1.2; overflow-wrap: anywhere; }
+.chip { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.04em; color: var(--muted); }
+.stage-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; font-size: 0.88rem; color: var(--muted); }
+.stage-head strong { color: var(--fg); font-family: var(--font-display); font-size: 1.05rem; }
+.stack { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.timer { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 6px 12px; padding: 10px 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
+.timer span { font-size: 0.88rem; color: var(--muted); }
+.timer b { font-family: var(--font-display); font-size: 1.2rem; font-variant-numeric: tabular-nums; }
+.tbar { grid-column: 1 / -1; height: 6px; border-radius: 999px; background: var(--soft); overflow: hidden; }
+.tbar i { display: block; height: 100%; width: 100%; background: var(--accent); border-radius: 999px; transition: width 0.3s linear; }
+.box { display: flex; flex-direction: column; gap: 10px; padding: 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); min-width: 0; }
+.box.hot { border-color: var(--accent); }
+.box h3 { font-size: 1.1rem; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chips button { padding: 6px 14px; font-size: 0.9rem; background: transparent; color: var(--fg); border: 1px solid var(--line); }
+.chips button[aria-pressed="true"] { background: color-mix(in srgb, var(--accent) 18%, var(--surface)); border-color: var(--accent); }
+.tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.tags span { background: var(--soft); border-radius: 999px; padding: 4px 12px; font-size: 0.9rem; overflow-wrap: anywhere; }
+.tags.common span { background: color-mix(in srgb, var(--accent) 16%, var(--surface)); border: 1px solid var(--accent); font-weight: 700; }
+.tlabel { font-size: 0.78rem; font-weight: 700; letter-spacing: 0.06em; color: var(--muted); }
+.msgs { display: flex; flex-direction: column; gap: 8px; max-height: 340px; min-height: 120px; overflow-y: auto; padding: 4px; }
+.msg { max-width: 86%; display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.msg.them { align-self: flex-start; } .msg.me { align-self: flex-end; align-items: flex-end; }
+.msg .who { font-size: 0.72rem; font-weight: 700; color: var(--muted); letter-spacing: 0.04em; }
+.msg p, .msg .voicebox { padding: 9px 14px; border-radius: 16px; overflow-wrap: anywhere; }
+.msg.them p { background: var(--soft); border-bottom-left-radius: 4px; }
+.msg.me p, .msg.me .voicebox { background: color-mix(in srgb, var(--chip-b) 20%, var(--surface)); border-bottom-right-radius: 4px; }
+.msg.them .voicebox { background: var(--soft); border-bottom-left-radius: 4px; }
+.msg audio { max-width: 100%; height: 36px; }
+.sys { align-self: center; text-align: center; font-size: 0.82rem; color: var(--muted); background: var(--soft); border-radius: 999px; padding: 5px 14px; }
+.form { display: flex; gap: 8px; }
+.form input[type=text], .field { flex: 1 1 auto; min-width: 0; font: inherit; padding: 11px 14px; border-radius: 12px; border: 1px solid var(--line); background: var(--bg); color: var(--fg); }
+select.field { flex: 0 1 auto; }
+.igrow { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.igrow .at { font-weight: 700; color: var(--muted); }
+.igrow input { flex: 1 1 160px; min-width: 0; font: inherit; padding: 11px 14px; border-radius: 12px; border: 1px solid var(--line); background: var(--bg); color: var(--fg); }
+.status { display: flex; flex-direction: column; gap: 8px; }
+.srow { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 10px 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
+.st { font-size: 0.85rem; font-weight: 700; color: var(--muted); } .st.on { color: var(--ok); }
+.handle { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 4px 12px; padding: 14px; border-radius: 12px; background: var(--soft); }
+.handle span { color: var(--muted); font-size: 0.85rem; }
+.handle b { font-family: var(--font-display); font-weight: 800; font-size: clamp(1.3rem, 6vw, 1.9rem); overflow-wrap: anywhere; line-height: 1.1; }
+.fxrow { display: flex; flex-wrap: wrap; gap: 8px; }
+.fxrow label { display: inline-flex; gap: 6px; align-items: center; border: 1px solid var(--line); border-radius: 999px; padding: 5px 14px; cursor: pointer; font-weight: 700; font-size: 0.9rem; }
+.fxrow input { accent-color: var(--accent); }
+.fxrow label:has(input:checked) { border-color: var(--accent); background: var(--soft); }
+.toast { position: fixed; left: 50%; transform: translateX(-50%); bottom: max(18px, env(safe-area-inset-bottom, 0px)); background: var(--fg); color: var(--bg); padding: 10px 18px; border-radius: 999px; font-size: 0.9rem; font-weight: 700; z-index: 20; max-width: calc(100vw - 32px); text-align: center; }
+.foot { margin-top: 28px; color: var(--muted); font-size: 0.82rem; }
+@media (prefers-reduced-motion: reduce) { .panel, .big, .plate, .tbar i { transition: none; } .stage.searching .panel { animation: none; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top-valance" aria-hidden="true"></div>
+  <div class="bar"><span class="logo">Perde</span><span class="conn" id="conn">Bağlanıyor…</span></div>
+
+  <!-- GİRİŞ -->
+  <section id="landing" hidden>
+    <header class="hero">
+      <span class="badge">BETA</span>
+      <h1>Perde</h1>
+      <p class="tag">Önce sohbet. Yüz sonra.</p>
+      <p class="lede">Kadın mı erkek mi belli, kim olduğun belli değil. Fotoğraf ve gerçek isim yok. Tanışma kademe kademe ilerler. İkiniz de isterseniz perde ortadan ikiye açılır.</p>
+    </header>
+
+    <div class="card" id="joinCard">
+      <label class="check" for="adult"><input type="checkbox" id="adult"><span>18 yaşından büyük olduğumu ve aşağıdaki kuralları kabul ettiğimi onaylıyorum.</span></label>
+      <div class="row">
+        <button class="primary" id="joinF" type="button">Kadınım, eşleş</button>
+        <button class="primary" id="joinM" type="button">Erkeğim, eşleş</button>
+      </div>
+      <p class="note warn" id="joinHint" hidden>Devam etmek için önce 18 yaşından büyük olduğunu onayla.</p>
+      <p class="note" id="bannedNote" hidden><b class="warn">Bu cihaz, şikayetler nedeniyle geçici olarak engellendi.</b> 24 saat sonra tekrar deneyebilirsin.</p>
+      <p class="note">Şu an çevrimiçi: <b id="onlineN">0</b>. Eşleşmek için karşı cinsten biri de aynı anda sırada olmalı.</p>
+    </div>
+
+    <div class="section">
+      <h2>Altı kademe</h2>
+      <ol class="steps">
+        <li><b>Yazışma</b><span>Yalnızca takma ad, cinsiyet ve mesajlar.</span></li>
+        <li><b>İlgi alanları</b><span>20 saniyede seçersiniz. Ortak olanlar vurgulanır.</span></li>
+        <li><b>Ses kaydı</b><span>En fazla 7 saniye. Sesin telefonundan çıkmadan değiştirilir.</span></li>
+        <li><b>Günün sorusu</b><span>İkiniz de cevap yazınca cevaplar açılır.</span></li>
+        <li><b>Instagram</b><span>20 saniyede kullanıcı adını yazarsın. İstemeyen paylaşmaz.</span></li>
+        <li><b>Gerçek flört</b><span>İkiniz de paylaştıysanız perde açılır ve 3 dakika sohbet edersiniz.</span></li>
+      </ol>
+    </div>
+
+    <div class="section">
+      <h2>Kurallar</h2>
+      <div class="rules">
+        <div><b>Her kademe karşılıklı onayla açılır</b><span>Her kademede 1 dakika sohbet edersiniz, 8 ya da daha fazla ortak ilgi alanı varsa 1,5 dakika. İkiniz de isterseniz +1 dakika ekleyebilir ya da süreyi birlikte bitirebilirsiniz. Süre dolunca ikiniz de devam etmek isterseniz perde biraz daha açılır, yoksa tanışma biter.</span></div>
+        <div><b>Gerçek sesin kimseye gitmez</b><span>Ses kaydı tarayıcında, gönderilmeden önce değiştirilir. Sunucuya ve karşı tarafa yalnızca değiştirilmiş ses ulaşır.</span></div>
+        <div><b>Instagram paylaşmak zorunda değilsin</b><span>Yalnızca biriniz paylaşırsa 45 saniyelik son söz bölümü açılır. Orada anlaşamazsanız tanışma biter. Hesaplar yalnızca ikiniz de paylaşırsanız görünür.</span></div>
+        <div><b>Saygılı ol</b><span>Taciz, tehdit, reklam ve sahte bilgi yasaktır. Şikayet edilen kişi o anda eşleşmeden çıkarılır. Birkaç ayrı şikayet alan cihaz 24 saat engellenir.</span></div>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>Gizlilik</h2>
+      <div class="rules">
+        <div><b>Neler saklanmaz</b><span>Hesap, e-posta, telefon, ad ve fotoğraf istenmez. Sohbet mesajları ve ses kayıtları sunucuda kalıcı saklanmaz, tanışma bitince silinir.</span></div>
+        <div><b>Neler saklanır</b><span>Birini şikayet edersen şikayet nedenin ve o tanışmadaki son 30 mesaj, inceleme için kaydedilir. Cihazını tanımak için tarayıcında rastgele bir kimlik tutulur ve sunucuda yalnızca kısaltılmış özeti saklanır.</span></div>
+        <div><b>Cinsiyet ve yaş</b><span>Kadın ya da erkek olduğun senin beyanına dayanır. Bu beta sürümde yaş ve cinsiyet doğrulanmaz.</span></div>
+      </div>
+    </div>
+    <p class="foot">Perde bir beta sürümdür. Tanışmaların güvenliği için kendi sezgilerine güven, kişisel bilgilerini acele paylaşma.</p>
+  </section>
+
+  <!-- KUYRUK -->
+  <section id="queue" hidden>
+    <div class="section">
+      <h2>Perde aralanıyor</h2>
+      <div class="stage searching" aria-hidden="true">
+        <div class="floor"></div>
+        <div class="panel l"></div><div class="panel r"></div><div class="valance"></div>
+        <div class="plate">Eşleşme aranıyor</div>
+      </div>
+      <p class="note">Karşı cinsten biri sıraya girdiği anda eşleşirsin. Bu sayfayı açık tut. Şu an çevrimiçi: <b id="onlineQ">0</b>.</p>
+      <div class="row"><button class="ghost" id="cancelQ" type="button">Vazgeç</button></div>
+    </div>
+  </section>
+
+  <!-- ODA -->
+  <section id="room" hidden>
+    <div class="section stack">
+      <div class="people" id="people"></div>
+      <div class="stage-head"><span id="stageNo"></span><strong id="stageName"></strong></div>
+
+      <div class="stage" id="stage" role="img" aria-label="Sahne perdesi. Her kademede perde biraz daha açılır. İki taraf da Instagram paylaşırsa perde ortadan ikiye açılır.">
+        <div class="floor"></div>
+        <div class="big" id="bigHandles"></div>
+        <div class="panel l"></div><div class="panel r"></div><div class="valance"></div>
+        <div class="plate" id="plate"></div>
+      </div>
+
+      <div class="timer" id="timer" hidden><span id="tLabel"></span><b id="tTime">0:00</b><div class="tbar" aria-hidden="true"><i id="tFill"></i></div></div>
+
+      <!-- ilgi alanı seçimi -->
+      <div class="box hot" id="pickBox" hidden>
+        <h3>İlgi alanlarını seç</h3>
+        <div class="chips" id="chips" role="group" aria-label="İlgi alanları"></div>
+        <p class="note" id="pickNote"></p>
+        <div class="row"><button class="primary" id="pickDone" type="button">Tamam</button></div>
+      </div>
+
+      <!-- sonuç kartları -->
+      <div class="box" id="interestBox" hidden>
+        <h3>İlgi alanları</h3>
+        <p class="note" id="interestNote"></p>
+        <div class="tags common" id="tCommon"></div>
+        <p class="tlabel">SENİN SEÇTİKLERİN</p><div class="tags" id="tMine"></div>
+        <p class="tlabel" id="tTheirsLabel">KARŞI TARAF</p><div class="tags" id="tTheirs"></div>
+      </div>
+
+      <div class="box" id="qBox" hidden>
+        <h3>Günün sorusu</h3>
+        <p id="qText"></p>
+        <form class="form" id="qForm" autocomplete="off"><input type="text" id="qIn" maxlength="140" placeholder="Cevabın (en fazla 140 karakter)" aria-label="Cevabın"><button class="primary" id="qSend" type="submit">Gönder</button></form>
+        <div id="qAnswers" class="stack"></div>
+      </div>
+
+      <!-- ses kaydı -->
+      <div class="box hot" id="voiceBox" hidden>
+        <h3>Ses kaydı</h3>
+        <p class="note">En fazla 7 saniye. Gerçek sesin telefonundan çıkmaz. Kayıt, gönderilmeden önce burada değiştirilir ve yalnızca değiştirilmiş hali gönderilir.</p>
+        <div class="fxrow" role="radiogroup" aria-label="Ses efekti">
+          <label><input type="radio" name="fx" value="deep" checked>Derin</label>
+          <label><input type="radio" name="fx" value="high">İnce</label>
+          <label><input type="radio" name="fx" value="robot">Robot</label>
+        </div>
+        <div class="row"><button class="primary" id="recBtn" type="button">Kayda başla</button><span class="note" id="recNote"></span></div>
+        <audio id="recPrev" controls hidden></audio>
+        <div class="row" id="recSendRow" hidden><button class="primary" id="sendVoice" type="button">Değiştirilmiş sesi gönder</button></div>
+      </div>
+
+      <!-- sohbet -->
+      <div class="box" id="chatBox" hidden>
+        <div class="msgs" id="msgs" aria-live="polite"></div>
+        <form class="form" id="chatForm" autocomplete="off"><input type="text" id="chatIn" maxlength="300" placeholder="Mesajın" aria-label="Mesajın"><button class="primary" id="chatSend" type="submit">Gönder</button></form>
+      </div>
+
+      <!-- Instagram -->
+      <div class="box hot" id="igBox" hidden>
+        <h3 id="igTitle">Instagram kullanıcı adını yaz</h3>
+        <div class="igrow" id="igRow"><span class="at" aria-hidden="true">@</span><input id="igIn" type="text" maxlength="30" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="kullaniciadi" aria-label="Instagram kullanıcı adın"><button class="primary" id="igSave" type="button">Kaydet</button></div>
+        <div class="row"><button class="ghost" id="igNo" type="button">Instagram paylaşmak istemiyorum</button></div>
+        <p class="note" id="igNote">Kaydet'e basmazsan paylaşmak istemiyorsun sayılırsın. Hesabın yalnızca ikiniz de paylaşırsanız görünür.</p>
+      </div>
+
+      <!-- son söz -->
+      <div class="box hot" id="lastBox" hidden>
+        <h3>Son söz</h3>
+        <p id="lastText"></p>
+        <div class="msgs" id="lastDialog" style="min-height:0;max-height:none"></div>
+        <div class="row">
+          <button class="primary" id="askBtn" type="button">Otomatik mesaj gönder: “Neden benimle Instagramını paylaşmadın?”</button>
+          <button class="primary" id="changeBtn" type="button">Fikrimi değiştirdim, paylaşıyorum</button>
+          <button class="ghost" id="refuseBtn" type="button">Şimdilik paylaşmak istemiyorum</button>
+        </div>
+      </div>
+
+      <div class="status" id="status" aria-live="polite"></div>
+
+      <!-- oylama -->
+      <div class="box" id="voteBox" hidden>
+        <p id="voteText"></p>
+        <div class="row">
+          <button class="primary" id="voteNext" type="button" aria-pressed="false"></button>
+          <button class="ghost" id="votePlus" type="button" aria-pressed="false">+1 dakika ekle</button>
+        </div>
+      </div>
+
+      <!-- bitiş -->
+      <div class="box hot" id="endBox" hidden>
+        <h3 id="endTitle">Tanışma bitti</h3>
+        <p id="endReason"></p>
+        <div class="row"><button class="primary" id="againBtn" type="button">Yeni eşleşme</button><button class="ghost" id="leaveBtn" type="button">Çık</button></div>
+      </div>
+
+      <!-- güvenlik -->
+      <div class="row" id="safety"></div>
+    </div>
+  </section>
+</div>
+<div class="toast" id="toast" role="status" hidden></div>
+
+<script>
+(function () {
+  'use strict';
+  var $ = function (id) { return document.getElementById(id); };
+  var OPTIONS = ['Kitap', 'Sahil yürüyüşü', 'Filtre kahve', 'Eski filmler', 'Fotoğraf', 'Yeni mekan keşfetmek', 'Konser', 'Seyahat', 'Plak dinlemek', 'Seramik', 'Yoga', 'Gece yürüyüşü', 'Kedi', 'Pilates', 'Dizi maratonu', 'Yemek yapmak', 'Müze gezmek', 'Koşu', 'Bisiklet', 'Kamp', 'Köpek', 'Satranç', 'Kutu oyunları', 'Podcast', 'Resim yapmak'];
+  var MAXPICK = 12;
+  var STAGE_NAMES = ['Yazışma', 'İlgi alanları', 'Ses kaydı', 'Günün sorusu', 'Instagram', 'Gerçek flört'];
+  var LEVELS = [0, 0.25, 0.5, 0.75, 0.75, 1];
+  var REPORT_REASONS = ['Taciz ya da uygunsuz mesaj', 'Sahte profil ya da yanlış cinsiyet', 'Reşit değil gibi görünüyor', 'Spam ya da reklam', 'Diğer'];
+
+  function U(s) { return s.toLocaleUpperCase('tr-TR'); }
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function fmt(s) { var m = Math.floor(s / 60), r = s % 60; return m + ':' + (r < 10 ? '0' : '') + r; }
+  function hex32() { var a = new Uint8Array(16); crypto.getRandomValues(a); return Array.prototype.map.call(a, function (b) { return ('0' + b.toString(16)).slice(-2); }).join(''); }
+
+  var token = '';
+  try { token = localStorage.getItem('perde_token') || ''; } catch (e) {}
+  if (!/^[a-f0-9]{32}$/.test(token)) { token = hex32(); try { localStorage.setItem('perde_token', token); } catch (e) {} }
+
+  var ws = null, V = null, offset = 0, mode = '', audios = {}, myPick = [], changing = false, armed = null, reported = false, lastSub = '';
+  var toastTimer = null;
+
+  function toast(t) {
+    var el = $('toast'); el.textContent = t; el.hidden = false;
+    clearTimeout(toastTimer); toastTimer = setTimeout(function () { el.hidden = true; }, 4200);
+  }
+  function send(o) { if (ws && ws.readyState === 1) ws.send(JSON.stringify(o)); }
+
+  /* ---------- bağlantı ---------- */
+  function connect() {
+    ws = new WebSocket((location.protocol === 'https:' ? 'wss://' : 'ws://') + location.host + '/ws');
+    ws.onopen = function () { $('conn').textContent = 'Bağlı'; $('conn').className = 'conn on'; send({ type: 'hello', token: token }); };
+    ws.onmessage = function (e) { var m; try { m = JSON.parse(e.data); } catch (x) { return; } onMsg(m); };
+    ws.onclose = function () { $('conn').textContent = 'Yeniden bağlanıyor…'; $('conn').className = 'conn'; setTimeout(connect, 1500); };
+  }
+  function onMsg(m) {
+    switch (m.type) {
+      case 'idle': V = null; show('landing'); break;
+      case 'queue': V = null; $('onlineQ').textContent = m.online; show('queue'); break;
+      case 'audio': audios[m.id] = m.data; if (V) renderMessages(); break;
+      case 'state': V = m; offset = m.now - Date.now(); show('room'); renderRoom(); break;
+      case 'error': toast(m.message); break;
+      case 'banned': V = null; show('landing'); $('bannedNote').hidden = false; $('joinF').disabled = true; $('joinM').disabled = true; break;
+    }
+  }
+  function show(m) {
+    if (m !== mode) {
+      mode = m;
+      if (m !== 'room') { myPick = []; changing = false; armed = null; reported = false; lastSub = ''; }
+      window.scrollTo(0, 0);
+    }
+    $('landing').hidden = m !== 'landing';
+    $('queue').hidden = m !== 'queue';
+    $('room').hidden = m !== 'room';
+  }
+
+  /* ---------- giriş ---------- */
+  function join(g) {
+    if (!$('adult').checked) { $('joinHint').hidden = false; return; }
+    $('joinHint').hidden = true;
+    send({ type: 'join', gender: g, adult: true });
+  }
+  $('joinF').addEventListener('click', function () { join('f'); });
+  $('joinM').addEventListener('click', function () { join('m'); });
+  $('adult').addEventListener('change', function () { if ($('adult').checked) $('joinHint').hidden = true; });
+  $('cancelQ').addEventListener('click', function () { send({ type: 'cancel' }); });
+  $('againBtn').addEventListener('click', function () { reported = false; send({ type: 'again' }); });
+  $('leaveBtn').addEventListener('click', function () { send({ type: 'cancel' }); });
+
+  function stats() {
+    fetch('/api/stats').then(function (r) { return r.json(); }).then(function (s) { $('onlineN').textContent = s.online; $('onlineQ').textContent = s.online; }).catch(function () {});
+  }
+  stats(); setInterval(stats, 15000);
+
+  /* ---------- oda ---------- */
+  function person(g, nick, me) {
+    return '<div class="person"><span class="avatar ' + g + '" aria-hidden="true">' + esc(nick.charAt(0)) + '</span><div><b>' + esc(nick) + '</b><span class="chip">' + (g === 'f' ? 'KADIN' : 'ERKEK') + (me ? ' · SEN' : '') + '</span></div></div>';
+  }
+  function tags(el, list) { el.innerHTML = list.map(function (t) { return '<span>' + esc(t) + '</span>'; }).join(''); }
+
+  function renderRoom() {
+    var v = V;
+    var stageEl = $('stage');
+    var shownLevelIdx = (v.stage === 1 && v.sub === 'pick') ? 0 : v.stage;
+    stageEl.style.setProperty('--open', String(LEVELS[shownLevelIdx]));
+    stageEl.classList.toggle('started', v.stage > 0);
+    stageEl.classList.toggle('split', !!v.handles && v.stage === 5);
+    stageEl.classList.toggle('closed', v.ended && !v.endOk);
+    $('plate').textContent = U(v.ended && !v.endOk ? 'Tanışma bitti' : 'Perde kapalı');
+
+    var a = v.me.gender === 'f' ? v.me : v.partner, b = v.me.gender === 'f' ? v.partner : v.me;
+    $('people').innerHTML = person('f', a.nick, v.me.gender === 'f') + person('m', b.nick, v.me.gender === 'm');
+
+    if (v.ended) { $('stageNo').textContent = v.endOk ? 'Tamamlandı' : 'Bitti'; $('stageName').textContent = v.endOk ? 'Tanışma tamamlandı' : 'Tanışma bitti'; }
+    else if (v.sub === 'last') { $('stageNo').textContent = 'Kademe 5 / 6'; $('stageName').textContent = 'Son söz'; }
+    else { $('stageNo').textContent = 'Kademe ' + (v.stage + 1) + ' / 6'; $('stageName').textContent = STAGE_NAMES[v.stage]; }
+
+    $('bigHandles').innerHTML = v.handles
+      ? '<div><small>' + esc(U(v.me.nick)) + '</small><strong>@' + esc(v.handles.me) + '</strong></div><div><small>' + esc(U(v.partner.nick)) + '</small><strong>@' + esc(v.handles.them) + '</strong></div>'
+      : '';
+
+    if (v.sub !== lastSub) { lastSub = v.sub; changing = false; }
+
+    /* ilgi alanı seçimi */
+    $('pickBox').hidden = v.sub !== 'pick';
+    if (v.sub === 'pick' && v.pick) {
+      myPick = v.pick.mine.slice();
+      syncChips();
+      $('pickDone').disabled = v.pick.done;
+      $('pickDone').textContent = v.pick.done ? 'Tamam dedin' : 'Tamam';
+    }
+    /* ilgi alanı sonucu */
+    $('interestBox').hidden = !v.interests;
+    if (v.interests) {
+      var n = v.interests.common.length;
+      $('interestNote').textContent = n ? n + ' ortak ilgi alanınız var.' + (n >= 8 ? ' Bu eşleşmede her kademe 1,5 dakika sürüyor.' : ' 8 ya da daha fazlası olsaydı her kademe 1,5 dakika sürerdi.') : 'Ortak ilgi alanınız çıkmadı. Sohbetle bulabilirsiniz.';
+      $('tCommon').hidden = !n;
+      tags($('tCommon'), v.interests.common); tags($('tMine'), v.interests.mine); tags($('tTheirs'), v.interests.theirs);
+      $('tTheirsLabel').textContent = U(v.partner.nick);
+    }
+    /* soru */
+    $('qBox').hidden = !v.q;
+    if (v.q) {
+      $('qText').textContent = v.q.text;
+      var canAnswer = v.stage === 3 && v.sub === 'chat' && !v.q.mine && !v.ended;
+      $('qForm').hidden = !canAnswer;
+      var ans = '';
+      if (v.q.mine) ans += '<div class="msg me" style="max-width:100%"><span class="who">Sen</span><p>' + esc(v.q.mine) + '</p></div>';
+      if (v.q.revealed && v.q.theirs) ans += '<div class="msg them" style="max-width:100%"><span class="who">' + esc(v.partner.nick) + '</span><p>' + esc(v.q.theirs) + '</p></div>';
+      else if (v.q.mine) ans += '<p class="note">' + (v.q.otherAnswered ? 'Karşı taraf da yazdı, süre ya da kademe bitince cevaplar açılır.' : 'Karşı tarafın cevabı bekleniyor. İkiniz de yazınca cevaplar açılır.') + '</p>';
+      $('qAnswers').innerHTML = ans;
+    }
+    /* ses */
+    $('voiceBox').hidden = !(v.stage === 2 && v.sub === 'chat' && !v.voiceSent && !v.ended);
+    /* sohbet */
+    var chatOpen = v.sub === 'chat' || v.sub === 'decide' || v.ended;
+    $('chatBox').hidden = !chatOpen;
+    renderMessages();
+    var canType = v.sub === 'chat' && !v.ended;
+    $('chatIn').disabled = !canType; $('chatSend').disabled = !canType;
+    $('chatIn').placeholder = canType ? 'Mesajın' : (v.ended ? 'Tanışma bitti' : 'Sohbet süresi doldu');
+    /* Instagram */
+    var igActive = v.sub === 'entry' || (v.sub === 'last' && v.last && !v.last.sharerIsMe && changing);
+    $('igBox').hidden = !igActive;
+    if (igActive) {
+      var mineDecided = v.sub === 'entry' && v.ig && v.ig.mine;
+      $('igTitle').textContent = 'Instagram kullanıcı adını yaz';
+      $('igIn').disabled = !!mineDecided; $('igSave').disabled = !!mineDecided; $('igNo').disabled = !!mineDecided;
+      $('igNo').hidden = v.sub !== 'entry';
+      $('igNote').textContent = mineDecided
+        ? (v.ig.mine === 'share' ? 'Kaydedildi. Karşı tarafın kararı bekleniyor.' : 'Instagram paylaşmak istemediğini bildirdin. Hesabını kimse görmeyecek.')
+        : 'Kaydet\'e basmazsan paylaşmak istemiyorsun sayılırsın. Hesabın yalnızca ikiniz de paylaşırsanız görünür.';
+    }
+    /* son söz */
+    $('lastBox').hidden = v.sub !== 'last' || !v.last;
+    if (v.sub === 'last' && v.last) {
+      var L = v.last;
+      $('lastText').textContent = L.sharerIsMe
+        ? 'Karşı taraf Instagram paylaşmak istemedi. 45 saniyen var. İstersen otomatik mesajla nedenini sorabilirsin. Anlaşamazsanız tanışma biter.'
+        : 'Sen Instagram paylaşmak istemedin, karşı taraf paylaştı. 45 saniye içinde anlaşamazsanız tanışma biter.';
+      $('lastDialog').hidden = !L.dialog.length;
+      $('lastDialog').innerHTML = L.dialog.map(function (d) { return '<div class="msg ' + d.from + '"><span class="who">' + (d.from === 'me' ? 'Sen' : esc(v.partner.nick)) + '</span><p>' + esc(d.text) + '</p></div>'; }).join('');
+      $('askBtn').hidden = !L.sharerIsMe; $('askBtn').disabled = L.asked;
+      $('changeBtn').hidden = L.sharerIsMe || changing;
+      $('refuseBtn').hidden = L.sharerIsMe || changing;
+    }
+    /* durum */
+    var st = '';
+    if (v.sub === 'entry' && v.ig) {
+      var mt = v.ig.mine === 'share' ? 'Kaydedildi' : v.ig.mine === 'decline' ? 'Paylaşmak istemiyor' : 'Yazıyor…';
+      st = '<div class="srow"><span>Sen</span><span class="st ' + (v.ig.mine === 'share' ? 'on' : '') + '">' + mt + '</span></div>' +
+           '<div class="srow"><span>' + esc(v.partner.nick) + '</span><span class="st ' + (v.ig.otherDecided ? 'on' : '') + '">' + (v.ig.otherDecided ? 'Karar verdi' : 'Yazıyor…') + '</span></div>';
+    } else if (v.sub === 'pick' && v.pick) {
+      st = '<p class="note">20 saniye içinde en fazla ' + MAXPICK + ' ilgi alanı seç. Karşı tarafla ortak çıkanlar vurgulanır. 8 ya da daha fazlası ortak çıkarsa her kademe 1,5 dakika sürer. ' + (v.pick.otherDone ? 'Karşı taraf tamam dedi.' : '') + '</p>';
+    } else if (!v.partner.connected && !v.ended) {
+      st = '<p class="note warn">Karşı tarafın bağlantısı koptu. 20 saniye içinde dönmezse tanışma biter.</p>';
+    }
+    $('status').innerHTML = st;
+    /* oylama */
+    var voting = !v.ended && (v.sub === 'chat' || v.sub === 'decide');
+    $('voteBox').hidden = !voting;
+    if (voting) {
+      var nx = $('voteNext'), pl = $('votePlus');
+      nx.hidden = v.stage === 5;
+      nx.textContent = v.sub === 'decide' ? 'Devam et' : (v.stage === 3 ? 'Süreyi birlikte bitir ve Instagram\'a geç' : 'Süreyi birlikte bitir ve devam et');
+      nx.setAttribute('aria-pressed', String(v.myVote === 'next'));
+      pl.setAttribute('aria-pressed', String(v.myVote === 'plus'));
+      var wants = function (x) { return x === 'next' ? 'sıradaki kademeye geçmek' : '+1 dakika eklemek'; };
+      var t = '';
+      if (v.sub === 'decide') t = 'Süre doldu. Devam etmek istiyor musun? İkiniz de devam ederseniz perde biraz daha açılır. Aksi halde tanışma biter. ';
+      else if (v.stage === 5) t = 'Gerçek flört başladı. İkiniz de isterseniz +1 dakika ekleyebilirsiniz. ';
+      else t = 'Süre bitene kadar yazışabilirsiniz. İkiniz de isterseniz +1 dakika ekleyebilir ya da süreyi birlikte bitirebilirsiniz. ';
+      if (v.myVote && v.otherVote && v.myVote !== v.otherVote) t += 'Karşı taraf ' + wants(v.otherVote) + ' istiyor. Aynı şeyi seçmeniz gerekir.';
+      else if (v.myVote) t += 'Onayın gönderildi, karşı taraf bekleniyor.';
+      else if (v.otherVote) t += 'Karşı taraf ' + wants(v.otherVote) + ' istiyor.';
+      $('voteText').textContent = t;
+    }
+    /* bitiş */
+    $('endBox').hidden = !v.ended;
+    if (v.ended) {
+      $('endTitle').textContent = v.endOk ? 'Tanışma tamamlandı' : 'Tanışma bitti';
+      $('endReason').textContent = v.endReason;
+    }
+    renderSafety();
+    tickTimer();
+  }
+
+  function renderMessages() {
+    if (!V) return;
+    var box = $('msgs');
+    var near = box.scrollHeight - box.scrollTop - box.clientHeight < 70;
+    box.innerHTML = V.messages.map(function (m) {
+      if (m.kind === 'sys') return '<div class="sys">' + esc(m.text) + '</div>';
+      var who = m.from === 'me' ? 'Sen' : esc(V.partner.nick);
+      if (m.kind === 'voice') {
+        var src = audios[m.id];
+        return '<div class="msg ' + m.from + '"><span class="who">' + who + ' · değiştirilmiş ses</span><div class="voicebox">' + (src ? '<audio controls preload="none" src="' + src + '"></audio>' : 'Ses yükleniyor…') + '</div></div>';
+      }
+      return '<div class="msg ' + m.from + '"><span class="who">' + who + '</span><p>' + esc(m.text) + '</p></div>';
+    }).join('');
+    if (near) box.scrollTop = box.scrollHeight;
+  }
+
+  function tickTimer() {
+    var v = V, box = $('timer');
+    if (!v || v.ended || mode !== 'room') { box.hidden = true; return; }
+    box.hidden = false;
+    var rem = Math.max(0, (v.deadline - (Date.now() + offset)) / 1000);
+    $('tTime').textContent = fmt(Math.ceil(rem));
+    $('tFill').style.width = (v.total ? Math.min(1, rem / v.total) * 100 : 0) + '%';
+    $('tLabel').textContent = { pick: 'İlgi alanı seçme süresi', chat: 'Kalan sohbet süresi', decide: 'Devam kararı için kalan süre', entry: 'Instagram hesabını yazma süresi', last: 'Son söz için kalan süre' }[v.sub] || '';
+  }
+  setInterval(tickTimer, 250);
+
+  /* ---------- sohbet, oylama, kademe eylemleri ---------- */
+  $('chatForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var t = $('chatIn').value.trim(); if (!t) return;
+    send({ type: 'chat', text: t }); $('chatIn').value = '';
+  });
+  $('qForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var t = $('qIn').value.trim(); if (!t) return;
+    send({ type: 'answer', text: t }); $('qIn').value = '';
+  });
+  $('voteNext').addEventListener('click', function () { send({ type: 'vote', vote: V && V.myVote === 'next' ? null : 'next' }); });
+  $('votePlus').addEventListener('click', function () { send({ type: 'vote', vote: V && V.myVote === 'plus' ? null : 'plus' }); });
+
+  /* ilgi alanları */
+  (function buildChips() {
+    $('chips').innerHTML = OPTIONS.map(function (o, i) { return '<button type="button" data-int="' + i + '" aria-pressed="false">' + esc(o) + '</button>'; }).join('');
+  })();
+  function syncChips() {
+    Array.prototype.forEach.call($('chips').querySelectorAll('[data-int]'), function (b) {
+      b.setAttribute('aria-pressed', String(myPick.indexOf(OPTIONS[Number(b.getAttribute('data-int'))]) !== -1));
+    });
+    $('pickNote').textContent = 'Seçtiğin: ' + myPick.length + ' / ' + MAXPICK;
+  }
+  $('chips').addEventListener('click', function (e) {
+    var t = e.target.closest ? e.target.closest('[data-int]') : null;
+    if (!t || !V || V.sub !== 'pick' || (V.pick && V.pick.done)) return;
+    var o = OPTIONS[Number(t.getAttribute('data-int'))], i = myPick.indexOf(o);
+    if (i >= 0) myPick.splice(i, 1);
+    else if (myPick.length >= MAXPICK) { $('pickNote').textContent = 'En fazla ' + MAXPICK + ' ilgi alanı seçebilirsin.'; return; }
+    else myPick.push(o);
+    syncChips();
+    send({ type: 'pick', list: myPick });
+  });
+  $('pickDone').addEventListener('click', function () { send({ type: 'pick', list: myPick }); send({ type: 'pickdone' }); });
+
+  /* Instagram */
+  function cleanHandle(v) { return String(v || '').trim().replace(/^@+/, ''); }
+  $('igSave').addEventListener('click', saveHandle);
+  $('igIn').addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); saveHandle(); } });
+  function saveHandle() {
+    var h = cleanHandle($('igIn').value);
+    if (!/^[A-Za-z0-9._]{1,30}$/.test(h)) { $('igNote').textContent = 'Kullanıcı adı yalnızca harf, rakam, nokta ve alt çizgi içerebilir.'; return; }
+    send({ type: 'ig', choice: 'share', handle: h });
+  }
+  $('igNo').addEventListener('click', function () { send({ type: 'ig', choice: 'decline' }); });
+  $('askBtn').addEventListener('click', function () { send({ type: 'ask' }); });
+  $('changeBtn').addEventListener('click', function () { changing = true; renderRoom(); try { $('igIn').focus({ preventScroll: true }); } catch (e) {} });
+  $('refuseBtn').addEventListener('click', function () { send({ type: 'ig', choice: 'refuse' }); });
+
+  /* ---------- şikayet ve bitirme ---------- */
+  function renderSafety() {
+    var v = V, el = $('safety'), h = '';
+    if (!v) { el.innerHTML = ''; return; }
+    if (armed === 'end' && !v.ended) {
+      h = '<span class="note">Tanışmayı bitirmek istediğine emin misin?</span><button class="primary" id="endYes" type="button">Evet, bitir</button><button class="ghost" id="armNo" type="button">Vazgeç</button>';
+    } else if (armed === 'report') {
+      h = '<select class="field" id="reportReason" aria-label="Şikayet nedeni">' + REPORT_REASONS.map(function (r) { return '<option>' + esc(r) + '</option>'; }).join('') + '</select>' +
+          '<button class="primary" id="reportSend" type="button">' + (v.ended ? 'Şikayet gönder' : 'Şikayet et ve bitir') + '</button><button class="ghost" id="armNo" type="button">Vazgeç</button>';
+    } else {
+      if (!v.ended) h += '<button class="ghost" id="endBtn" type="button">Tanışmayı bitir</button>';
+      if (!reported) h += '<button class="ghost" id="reportBtn" type="button">Şikayet et</button>';
+    }
+    el.innerHTML = h;
+  }
+  $('safety').addEventListener('click', function (e) {
+    var id = e.target && e.target.id;
+    if (id === 'endBtn') { armed = 'end'; renderSafety(); }
+    else if (id === 'reportBtn') { armed = 'report'; renderSafety(); }
+    else if (id === 'armNo') { armed = null; renderSafety(); }
+    else if (id === 'endYes') { armed = null; send({ type: 'end' }); }
+    else if (id === 'reportSend') {
+      send({ type: 'report', reason: $('reportReason').value });
+      reported = true; armed = null; toast('Şikayetin alındı.'); renderSafety();
+    }
+  });
+
+  /* ---------- ses kaydı: gerçek ses telefondan çıkmaz ---------- */
+  var rec = { stream: null, mr: null, chunks: [], timer: null, raw: null, wav: null, running: false };
+  function effect() { var r = document.querySelector('input[name=fx]:checked'); return r ? r.value : 'deep'; }
+  function encodeWav(f32, sr) {
+    var n = f32.length, buf = new ArrayBuffer(44 + n * 2), dv = new DataView(buf);
+    function w(o, s) { for (var i = 0; i < s.length; i++) dv.setUint8(o + i, s.charCodeAt(i)); }
+    w(0, 'RIFF'); dv.setUint32(4, 36 + n * 2, true); w(8, 'WAVE'); w(12, 'fmt '); dv.setUint32(16, 16, true);
+    dv.setUint16(20, 1, true); dv.setUint16(22, 1, true); dv.setUint32(24, sr, true); dv.setUint32(28, sr * 2, true);
+    dv.setUint16(32, 2, true); dv.setUint16(34, 16, true); w(36, 'data'); dv.setUint32(40, n * 2, true);
+    for (var i = 0; i < n; i++) { var s = Math.max(-1, Math.min(1, f32[i])); dv.setInt16(44 + i * 2, s < 0 ? s * 0x8000 : s * 0x7fff, true); }
+    return new Blob([buf], { type: 'audio/wav' });
+  }
+  function processVoice(rawBlob, fx) {
+    return rawBlob.arrayBuffer().then(function (ab) {
+      var AC = window.AudioContext || window.webkitAudioContext;
+      var ac = new AC();
+      return new Promise(function (res, rej) { ac.decodeAudioData(ab, res, rej); }).then(function (audio) {
+        try { ac.close(); } catch (e) {}
+        var rate = fx === 'deep' ? 0.8 : fx === 'high' ? 1.3 : 1;
+        var inDur = Math.min(audio.duration, 7);
+        var outDur = Math.min(7, inDur / rate);
+        var sr = 16000;
+        var oc = new OfflineAudioContext(1, Math.max(1, Math.ceil(outDur * sr)), sr);
+        var src = oc.createBufferSource(); src.buffer = audio; src.playbackRate.value = rate;
+        if (fx === 'robot') {
+          var g = oc.createGain(); g.gain.value = 0;
+          var osc = oc.createOscillator(); osc.type = 'sine'; osc.frequency.value = 55;
+          osc.connect(g.gain); src.connect(g); g.connect(oc.destination); osc.start();
+        } else src.connect(oc.destination);
+        src.start();
+        return oc.startRendering();
+      }).then(function (out) { return encodeWav(out.getChannelData(0), 16000); });
+    });
+  }
+  function setRecNote(t) { $('recNote').textContent = t; }
+  function showPreview(blob) {
+    rec.wav = blob;
+    var p = $('recPrev'); p.src = URL.createObjectURL(blob); p.hidden = false;
+    $('recSendRow').hidden = false;
+  }
+  function stopRec() {
+    if (!rec.running) return;
+    clearInterval(rec.timer);
+    try { rec.mr.stop(); } catch (e) {}
+  }
+  $('recBtn').addEventListener('click', function () {
+    if (rec.running) { stopRec(); return; }
+    if (!navigator.mediaDevices || !window.MediaRecorder) { setRecNote('Tarayıcın ses kaydını desteklemiyor. Bu kademeyi atlayabilirsin.'); return; }
+    navigator.mediaDevices.getUserMedia({ audio: true }).then(function (stream) {
+      rec.stream = stream; rec.chunks = [];
+      rec.mr = new MediaRecorder(stream);
+      rec.mr.ondataavailable = function (e) { if (e.data && e.data.size) rec.chunks.push(e.data); };
+      rec.mr.onstop = function () {
+        rec.running = false;
+        stream.getTracks().forEach(function (t) { t.stop(); });
+        $('recBtn').textContent = 'Yeniden kaydet';
+        rec.raw = new Blob(rec.chunks, { type: rec.mr.mimeType || 'audio/webm' });
+        setRecNote('Ses değiştiriliyor…');
+        processVoice(rec.raw, effect()).then(function (wav) { showPreview(wav); setRecNote('Hazır. Dinleyip gönderebilirsin.'); })
+          .catch(function () { setRecNote('Ses işlenemedi. Tekrar dene.'); });
+      };
+      rec.mr.start();
+      rec.running = true;
+      $('recBtn').textContent = 'Durdur';
+      $('recPrev').hidden = true; $('recSendRow').hidden = true; rec.wav = null;
+      var left = 7; setRecNote('Kayıt: ' + left + ' sn');
+      rec.timer = setInterval(function () { left--; setRecNote('Kayıt: ' + left + ' sn'); if (left <= 0) stopRec(); }, 1000);
+    }).catch(function () { setRecNote('Mikrofon izni verilmedi. Bu kademeyi atlayabilirsin.'); });
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('input[name=fx]'), function (r) {
+    r.addEventListener('change', function () {
+      if (!rec.raw || rec.running) return;
+      setRecNote('Ses değiştiriliyor…');
+      processVoice(rec.raw, effect()).then(function (wav) { showPreview(wav); setRecNote('Hazır. Dinleyip gönderebilirsin.'); }).catch(function () { setRecNote('Ses işlenemedi.'); });
+    });
+  });
+  $('sendVoice').addEventListener('click', function () {
+    if (!rec.wav) return;
+    var fr = new FileReader();
+    fr.onload = function () { send({ type: 'voice', data: fr.result }); rec.raw = null; rec.wav = null; $('recPrev').hidden = true; $('recSendRow').hidden = true; $('recBtn').textContent = 'Kayda başla'; setRecNote(''); };
+    fr.readAsDataURL(rec.wav);
+  });
+
+  connect();
+})();
+</script>
+</body>
+</html>
